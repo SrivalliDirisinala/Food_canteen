@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RGUKT Canteen Ordering System</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <nav>
+    <a href="#home">Home</a><a href="#variables">Variables &amp; Scope</a>
+    <a href="#functions">Functions</a><a href="#events">Events</a>
+    <a href="#triggers">Event Triggers</a><a href="#popups">Popup Boxes</a>
+    <a href="#menu">Menu &amp; Cart</a>
+  </nav>
+
+  <section id="home">
+    <p id="welcome"></p>
+    <h1>Hot food, between classes</h1>
+    <p>Pick your dishes, check the bill and place your order in a minute.</p>
+    <a class="cta" href="#menu">Order food</a>
+  </section>
+
+  <section id="menu">
+    <h2>Food Menu</h2>
+    <input id="search" placeholder="Search food">
+    <select id="category">
+      <option value="all">All</option><option value="meal">Meals</option>
+      <option value="snack">Snacks</option><option value="drink">Drinks</option>
+    </select>
+    <div id="foodList"></div>
+    <p id="details">Double-click a food card to see details.</p>
+    <h2>Your Cart</h2>
+    <div id="cart"></div>
+    <div id="bill"></div>
+    <button id="orderBtn">Place Order</button>
+  </section>
+
+  <section id="variables">
+    <h2>Variables &amp; Scope</h2>
+    <p><code>var</code> is function-scoped. <code>let</code> and <code>const</code> are block-scoped, and <code>const</code> cannot be reassigned.</p>
+    <button id="scopeBtn">Explore Variable Scope</button>
+    <pre id="scopeOut"></pre>
+  </section>
+
+  <section id="functions">
+    <h2>Functions</h2>
+    <p>Reusable blocks of code that run when called.</p>
+    <button id="declBtn">Function Declaration</button>
+    <button id="exprBtn">Function Expression</button>
+    <button id="arrowBtn">Arrow Function</button>
+    <button id="anonBtn">Anonymous Function</button>
+    <button id="iifeBtn">IIFE</button>
+    <pre id="funcOut"></pre>
+  </section>
+
+  <section id="events">
+    <h2>Events</h2>
+    <p>Actions the browser detects: mouse, keyboard, form and window events.</p>
+    <button id="mouseBtn">Test Mouse Events</button>
+    <button id="keyBtn">Test Keyboard Events</button>
+    <button id="formBtn">Test Form Events</button>
+    <div id="pad">Move, press, click or double-click here</div>
+    <form id="orderForm">
+      <input id="custInput" placeholder="Your name">
+      <button type="submit">Place Food Order</button>
+    </form>
+    <pre id="eventOut"></pre>
+  </section>
+
+  <section id="triggers">
+    <h2>Event Handling &amp; Triggers</h2>
+    <p>Attach functions to events, remove them, or fire events from code.</p>
+    <button onclick="showMessage()">Inline Handler</button>
+    <button id="propBtn">DOM Property</button>
+    <button id="listenBtn">addEventListener</button>
+    <button id="removeBtn">Remove Event Listener</button>
+    <button id="triggerBtn">Trigger Event</button>
+    <button id="autoBtn">Auto Add to Cart</button>
+    <button id="customBtn">Generate Custom Event</button>
+    <pre id="triggerOut"></pre>
+  </section>
+
+  <section id="popups">
+    <h2>Popup Boxes</h2>
+    <p>Alert shows a message, confirm returns true or false, prompt returns text.</p>
+    <button id="alertBtn">Alert Box</button>
+    <button id="confirmBtn">Confirm Order</button>
+    <button id="nameBtn">Enter Customer Name</button>
+    <pre id="popupOut"></pre>
+  </section>
+
+  <button id="topBtn" hidden>Back to top</button>
+</body>
+</html>

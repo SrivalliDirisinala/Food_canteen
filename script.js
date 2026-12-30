@@ -12,31 +12,16 @@ const foods = [
 ];
 
 const $ = (id) => document.getElementById(id);
-function show(id, text) {              // prints on page and in console
-  $(id).textContent += text + "\n";
-  console.log(text);
+const popup = window.popup || {          // alert, confirm, prompt boxes
+  alert: (m) => alert(m), confirm: (m) => confirm(m), prompt: (m, d) => prompt(m, d)
+};
+let toastTimer;
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").hidden = true, 3000);
 }
-
-// ---------- Scope ----------
-$("scopeBtn").addEventListener("click", function () {
-  $("scopeOut").textContent = "";
-  const item = "Masala Dosa", price = 60;  // function scope
-  let quantity = 2;
-  quantity = 3;                             // let can be reassigned
-  var note = "first";
-  var note = "redeclared";                  // var can be redeclared
-  show("scopeOut", `Global: ${canteenName}`);
-  show("scopeOut", `Function: ${item} x ${quantity} = ₹${price * quantity}; var: ${note}`);
-  if (true) {
-    const discount = 10;                    // block scope
-    show("scopeOut", `Block: discount ₹${discount}`);
-  }
-  show("scopeOut", `Outside block, discount is ${typeof discount}`);
-  function inner() {                        // lexical scope
-    show("scopeOut", `Lexical: inner() reads ${item}`);
-  }
-  inner();
-});
 
 // ---------- Functions ----------
 function calculateTotal(price, quantity) { return price * quantity; }  // declaration
@@ -44,11 +29,6 @@ const calculateGST = function (amount) { return amount * GST_RATE; };  // expres
 const calculateDiscount = (amount) => amount >= 300 ? amount * 0.10 : 0; // arrow
 function welcome() { $("welcome").textContent = `Welcome to ${canteenName}`; } // no params, no return
 
-$("declBtn").onclick = () => show("funcOut", `Total of 2 x ₹100 = ₹${calculateTotal(100, 2)}`);
-$("exprBtn").onclick = () => show("funcOut", `GST on ₹500 = ₹${calculateGST(500)}`);
-$("arrowBtn").onclick = () => show("funcOut", `Discount on ₹500 = ₹${calculateDiscount(500)}`);
-$("anonBtn").addEventListener("click", function () { show("funcOut", "Anonymous function ran"); });
-$("iifeBtn").onclick = () => (function () { show("funcOut", "IIFE ran immediately"); })();
 
 // ---------- Menu and cart ----------
 foods.forEach((food) => {
@@ -67,7 +47,8 @@ function addToCart(id, quantity) {        // function with parameters
   const line = cart.find((c) => c.id === id);
   if (line) line.quantity += quantity;
   else cart.push({ ...foods.find((f) => f.id === id), quantity });
-  $("cart").dispatchEvent(new Event("itemAdded"));  // dispatchEvent
+  $("cart").dispatchEvent(new Event("itemAdded"));
+  toast(`${foods.find((f) => f.id === id).name} added to cart`);  // dispatchEvent
 }
 
 function getBill() {
@@ -90,9 +71,14 @@ function renderCart() {
       </span>
     </div>`).join("") : "Your cart is empty. Add an item above.";
   const b = getBill();
+  $("count").textContent = cart.reduce((n, c) => n + c.quantity, 0);
+  if (b.subtotal > 0 && b.subtotal < 300) {
+    const short = 300 - b.subtotal;                 // block scope
+    var offer = `Add ₹${short} more to get 10% off.`; // var: function scope
+  }
   $("bill").innerHTML = `<p>Subtotal: ₹${b.subtotal.toFixed(2)}<br>
     Discount (10% from ₹300): −₹${b.discount.toFixed(2)}<br>
-    GST (5%): ₹${b.gst.toFixed(2)}<br><b>Final bill: ₹${b.total.toFixed(2)}</b></p>`;
+    GST (5%): ₹${b.gst.toFixed(2)}<br><b>Final bill: ₹${b.total.toFixed(2)}</b></p>${offer ? `<p class="offer">${offer}</p>` : ""}`;
 }
 $("cart").addEventListener("itemAdded", renderCart);  // custom-named event
 
@@ -122,85 +108,77 @@ $("search").addEventListener("input", filterFood);
 $("search").addEventListener("keyup", filterFood);
 $("category").addEventListener("change", filterFood);
 
-// ---------- Events ----------
-const pad = $("pad");
-["click", "dblclick", "mouseover", "mouseout", "mousedown", "mouseup"].forEach((type) =>
-  pad.addEventListener(type, () => show("eventOut", `Mouse: ${type}`)));
-pad.addEventListener("mousemove", (e) => pad.textContent = `Pointer: ${e.clientX}, ${e.clientY}`);
+// ---------- Mouse, keyboard, form and window events ----------
+$("home").addEventListener("mousemove", (e) => {
+  const box = $("home").getBoundingClientRect();
+  $("home").style.setProperty("--x", `${e.clientX - box.left}px`);
+  $("home").style.setProperty("--y", `${e.clientY - box.top}px`);
+});
 document.addEventListener("mousedown", (e) => e.target.closest("button")?.classList.add("pressed"));
 document.addEventListener("mouseup", () =>
   document.querySelectorAll(".pressed").forEach((b) => b.classList.remove("pressed")));
-
-document.addEventListener("keydown", (e) => show("eventOut", `keydown: ${e.key}`));
+document.addEventListener("keydown", (e) => {
+  const typing = e.target.matches("input, select");
+  if (e.key === "/" && !typing) { e.preventDefault(); $("search").focus(); }
+  if (e.key === "Escape") { $("search").value = ""; filterFood(); }
+});
 document.addEventListener("keyup", (e) => console.log(`keyup: ${e.key}`));
 
 const nameInput = $("custInput");
 nameInput.addEventListener("focus", () => nameInput.classList.add("focused"));
-nameInput.addEventListener("blur", () => {
-  nameInput.classList.remove("focused");
-  nameInput.classList.toggle("invalid", !nameInput.value.trim());
-});
+nameInput.addEventListener("blur", () => nameInput.classList.remove("focused"));
 $("orderForm").addEventListener("submit", (e) => {
   e.preventDefault();                                  // stop page reload
-  if (nameInput.value.trim()) customerName = nameInput.value.trim();
   placeOrder();
 });
-
-$("mouseBtn").onclick = () => pad.click();
-$("keyBtn").onclick = () => document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
-$("formBtn").onclick = () => nameInput.focus();
 
 window.addEventListener("load", () => console.log("Page fully loaded"));
 window.addEventListener("resize", () => console.log(`Width: ${window.innerWidth}`));
 window.addEventListener("scroll", () => $("topBtn").hidden = window.scrollY < 300);
-$("topBtn").onclick = () => window.scrollTo({ top: 0 });
+$("topBtn").onclick = () => window.scrollTo({ top: 0 });                 // DOM property
 
 // ---------- Event handling and triggers ----------
-function showMessage() { show("triggerOut", "Inline handler ran"); }
-$("propBtn").onclick = function () { show("triggerOut", "DOM property handler ran"); };
-function listenerMessage() { show("triggerOut", "addEventListener handler ran"); }
-$("listenBtn").addEventListener("click", listenerMessage);
-$("removeBtn").onclick = () => {
-  $("listenBtn").removeEventListener("click", listenerMessage);
-  show("triggerOut", "Listener removed");
-};
-$("triggerBtn").onclick = () => $("propBtn").click();
-$("autoBtn").onclick = () => {
-  $("add1").click();                                   // click()
-  show("triggerOut", "Veg Fried Rice added automatically");
-};
-document.addEventListener("orderPlaced", (e) =>
-  show("triggerOut", `Custom event: order ${e.detail.orderId}, ${e.detail.status}`));
-function announceOrder() {
-  document.dispatchEvent(new CustomEvent("orderPlaced", {
-    detail: { orderId: Math.floor(Math.random() * 900) + 100, status: "Success" }
-  }));
+function showMessage() {                               // inline handler
+  popup.alert("Add dishes to your cart, enter your name, then place the order.");
 }
-$("customBtn").onclick = announceOrder;
+function firstItemTip() {                              // runs once, then removed
+  setTimeout(() => toast("Orders of ₹300 or more get 10% off"), 3100);
+  $("cart").removeEventListener("itemAdded", firstItemTip);
+}
+$("cart").addEventListener("itemAdded", firstItemTip);
+$("specialBtn").onclick = () => $("add1").click();     // trigger a click from code
+
+document.addEventListener("orderPlaced", (e) =>        // custom event
+  toast(`Order #${e.detail.orderId} placed`));
+function announceOrder() {
+  const orderId = Math.floor(Math.random() * 900) + 100;
+  document.dispatchEvent(new CustomEvent("orderPlaced", { detail: { orderId } }));
+  return orderId;
+}
 
 // ---------- Popups and ordering ----------
-function askName() {
-  const name = prompt("Enter your name:", customerName);
-  if (!name || !name.trim()) return false;             // cancelled or empty
-  customerName = name.trim();
-  show("popupOut", `Customer: ${customerName}`);
+async function askName() {
+  let name = nameInput.value.trim();
+  if (!name) name = (await popup.prompt("Enter your name:", ""))?.trim();
+  nameInput.classList.toggle("invalid", !name);
+  if (!name) return false;                             // cancelled or empty
+  customerName = nameInput.value = name;
   return true;
 }
-function placeOrder() {
-  if (!cart.length) return alert("Your cart is empty. Add an item first.");
-  if (!askName()) return;
-  const total = getBill().total.toFixed(2);
-  if (!confirm(`${customerName}, place this order for ₹${total}?`)) return;
-  alert(`Order placed successfully! Thank you, ${customerName}.`);
-  announceOrder();
-  cart = [];
-  renderCart();
+let ordering = false;
+async function placeOrder() {
+  if (ordering) return;
+  ordering = true;
+  if (!cart.length) await popup.alert("Your cart is empty. Add an item first.");
+  else if (await askName() &&
+      await popup.confirm(`${customerName}, place this order for ₹${getBill().total.toFixed(2)}?`)) {
+    const id = announceOrder();
+    cart = [];
+    renderCart();
+    await popup.alert(`Order #${id} placed successfully! Thank you, ${customerName}.`);
+  }
+  ordering = false;
 }
-$("orderBtn").onclick = placeOrder;
-$("alertBtn").onclick = () => alert("Order placed successfully!");
-$("confirmBtn").onclick = () =>
-  show("popupOut", confirm("Do you want to place the order?") ? "Order Confirmed" : "Order Cancelled");
-$("nameBtn").onclick = askName;
 
 // ---------- IIFE: start the app ----------
 document.addEventListener("DOMContentLoaded", () => console.log("Page is ready"));

@@ -5,15 +5,13 @@ nav { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; just
 nav a { color: #3b1c32; text-decoration: none; font-weight: 600; }
 nav a:hover { color: #c2255c; }
 section { max-width: 960px; margin: 28px auto; padding: 28px; background: #fff; border: 1px solid #f3d5df; border-radius: 16px; }
-#home { max-width: none; margin: 0; border: 0; border-radius: 0; text-align: center; padding: 70px 20px; background: #c2255c; color: #fff; }
+#home { --x: 50%; --y: 0px; max-width: none; margin: 0; border: 0; border-radius: 0; text-align: center; padding: 70px 20px; background: radial-gradient(circle 320px at var(--x) var(--y), #e0447a, #c2255c); color: #fff; }
 h1 { font: 700 clamp(2rem, 6vw, 3.5rem)/1.15 Georgia, serif; margin: 8px 0; }
 h2 { font-family: Georgia, serif; margin-top: 0; }
 .cta { display: inline-block; padding: 12px 30px; border-radius: 30px; background: #ffd166; color: #3b1c32; font-weight: 700; text-decoration: none; }
 button, input, select { font: inherit; padding: 8px 14px; margin: 4px; border-radius: 24px; border: 1px solid #c2255c; }
 button { background: #c2255c; color: #fff; cursor: pointer; }
 button.pressed { transform: scale(.95); background: #7a1740; }
-pre { background: #3b1c32; color: #ffe3ec; padding: 14px; border-radius: 10px; min-height: 44px; max-height: 240px; overflow: auto; white-space: pre-wrap; }
-#pad { padding: 30px; margin: 8px 0; text-align: center; border: 2px dashed #c2255c; border-radius: 12px; user-select: none; }
 input.focused { background: #fff3c4; }
 input.invalid { border-color: #b91c1c; border-width: 2px; }
 #foodList { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; margin-top: 12px; }
@@ -29,3 +27,10 @@ input.invalid { border-color: #b91c1c; border-width: 2px; }
 .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; border-bottom: 1px solid #f3d5df; }
 .row input { width: 80px; }
 #topBtn { position: fixed; right: 16px; bottom: 16px; }
+#specialBtn { background: transparent; border-color: #fff; padding: 11px 24px; }
+footer { text-align: center; padding: 20px; }
+#toast { position: fixed; left: 50%; bottom: 72px; transform: translateX(-50%); width: max-content; max-width: 90%; margin: 0; padding: 10px 20px; border-radius: 24px; background: #3b1c32; color: #fff; z-index: 3; }
+#toast[hidden] { display: none; }
+.offer { color: #c2255c; font-weight: 600; }
+dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 340px; color: #3b1c32; }
+dialog::backdrop { background: #0007; }

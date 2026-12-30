@@ -43,6 +43,12 @@ foods.forEach((food) => {
   $("foodList").appendChild(card);
 });
 
+if (window.VanillaTilt) {                  // Vanilla Tilt.js: 3D food cards
+  VanillaTilt.init(document.querySelectorAll(".card"), {
+    max: 15, speed: 400, scale: 1.05, glare: true, "max-glare": 0.35
+  });
+}
+
 function addToCart(id, quantity) {        // function with parameters
   const line = cart.find((c) => c.id === id);
   if (line) line.quantity += quantity;
@@ -58,6 +64,7 @@ function getBill() {
   return { subtotal, discount, gst, total: subtotal - discount + gst };
 }
 
+let shownTotal = 0;                        // last amount on screen
 function renderCart() {
   $("cart").innerHTML = cart.length ? cart.map((c) => `
     <div class="row">
@@ -78,7 +85,11 @@ function renderCart() {
   }
   $("bill").innerHTML = `<p>Subtotal: ₹${b.subtotal.toFixed(2)}<br>
     Discount (10% from ₹300): −₹${b.discount.toFixed(2)}<br>
-    GST (5%): ₹${b.gst.toFixed(2)}<br><b>Final bill: ₹${b.total.toFixed(2)}</b></p>${offer ? `<p class="offer">${offer}</p>` : ""}`;
+    GST (5%): ₹${b.gst.toFixed(2)}<br><b>Final bill: ₹<span id="total">${b.total.toFixed(2)}</span></b></p>${offer ? `<p class="offer">${offer}</p>` : ""}`;
+  if (window.countUp) {                     // CountUp.js: rolling bill amount
+    new countUp.CountUp($("total"), b.total, { startVal: shownTotal, decimalPlaces: 2, duration: 1 }).start();
+    shownTotal = b.total;
+  }
 }
 $("cart").addEventListener("itemAdded", renderCart);  // custom-named event
 
@@ -184,6 +195,13 @@ async function placeOrder() {
 document.addEventListener("DOMContentLoaded", () => console.log("Page is ready"));
 (function () {
   welcome();
+  if (window.Typed) {                       // Typed.js: animated banner messages
+    new Typed("#welcome", {
+      strings: [`Welcome to ${canteenName}!`, "Order your favourite food!", "Fresh food, happy campus!"],
+      typeSpeed: 55, backSpeed: 30, backDelay: 1500, loop: true
+    });
+    $("welcome").textContent = "";
+  }
   renderCart();
   console.log("Canteen Application Initialized");
 })();

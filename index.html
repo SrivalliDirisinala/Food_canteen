@@ -4,22 +4,40 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RGUKT Canteen Ordering System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="libs.css">
+  <script src="https://cdn.jsdelivr.net/npm/typewriter-effect@2.21.0/dist/core.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollreveal.js/4.0.9/scrollreveal.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/simple-parallax-js@5.6.2/dist/simpleParallax.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.waves.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/rellax/1.12.1/rellax.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/splitting@1.0.6/dist/splitting.min.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="libs.js" defer></script>
 </head>
 <body>
   <nav><a href="#home">Home</a><a href="#menu">Menu</a><a href="#cart">Cart (<span id="count">0</span>)</a></nav>
 
   <header id="home">
+    <div id="particles"></div>
     <p id="welcome"></p>
     <h1>Hot food, between classes</h1>
     <p>Pick your dishes, check the bill and place your order in a minute.</p>
-    <a class="cta" href="#menu">Order food</a>
-    <button id="specialBtn" type="button">Add today’s special</button>
+    <a class="cta hvr-grow" href="#menu">Order food</a>
+    <button id="specialBtn" class="hvr-pulse-grow" type="button">Add today’s special</button>
   </header>
 
   <section id="menu">
     <h2>Food Menu</h2>
+    <p id="tagline"></p>
     <input id="search" type="search" placeholder="Search food (press /)" aria-label="Search food">
     <select id="category">
       <option value="all">All</option><option value="meal">Meals</option>
@@ -35,6 +53,14 @@
       <button id="orderBtn" type="submit">Place order</button>
     </form>
   </section>
+
+  <div class="strip" data-aos="fade-up">
+    <div><img src="images/biryani.jpg" alt="Chicken biryani"></div>
+    <div><img src="images/dosa.jpg" alt="Masala dosa"></div>
+    <div><img src="images/juice.jpg" alt="Fresh juice"></div>
+  </div>
+  <div id="waves"><h2 class="rellax">Fresh food, happy campus</h2><span class="stat">5 dishes</span><span class="stat">3 categories</span></div>
+  <div id="success" hidden></div>
 
   <footer>RGUKT Canteen · <button type="button" onclick="showMessage()">How to order</button></footer>
   <p id="toast" role="status" hidden></p>

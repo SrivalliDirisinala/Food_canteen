@@ -34,3 +34,6 @@ footer { text-align: center; padding: 20px; }
 .offer { color: #c2255c; font-weight: 600; }
 dialog { border: 0; border-radius: 16px; padding: 22px; max-width: 340px; color: #3b1c32; }
 dialog::backdrop { background: #0007; }
+#welcome { display: inline-block; min-height: 1.6em; margin: 0; font-size: 1.25rem; color: #ffd166; }
+#home h1 { margin-top: 8px; }
+.typed-cursor { color: #ffd166; font-size: 1.25rem; }
